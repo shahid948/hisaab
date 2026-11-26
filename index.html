@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hisaab: Split bills, stay friends</title>
+  <meta name="description" content="Split any bill: equal, exact, percentage, shares, adjustments or itemized receipts with tax and tip. Multiple payers, minimum settle-up payments, UPI links. No sign-up.">
+  <meta name="theme-color" content="#1f2620">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9542c'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" data-act="home" aria-label="Hisaab home">
+        <span class="logo">₹</span><span class="brand-name">Hisaab</span>
+      </a>
+      <div class="group-switch">
+        <select id="groupSelect" class="input" aria-label="Switch group"></select>
+        <button class="btn ghost sm" data-act="new-group">+ New group</button>
+      </div>
+      <button id="themeBtn" class="icon-btn" data-act="theme" title="Change theme" aria-label="Change theme">🌓</button>
+    </div>
+  </header>
+
+  <main id="app" class="wrap"></main>
+
+  <button id="fab" class="fab" data-act="add-expense" hidden>
+    <span aria-hidden="true">+</span> Add expense
+  </button>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
