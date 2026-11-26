@@ -20,6 +20,7 @@
   --hero: #1f2620;
   --hero-ink: #f5efe4;
   --shadow: 0 1px 0 rgba(31, 38, 32, .05), 0 10px 30px -16px rgba(31, 38, 32, .35);
+  --badge-space: 76px; /* room for "Powered by Netlify" badge in the bottom-right corner */
   --r: 18px;
   --r-sm: 12px;
   --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -295,10 +296,11 @@ textarea { resize: vertical; min-height: 70px; }
 /* ---------- Modal ---------- */
 .overlay {
   position: fixed; inset: 0; z-index: 50; background: rgba(15, 18, 16, .55);
-  display: flex; align-items: center; justify-content: center; padding: 20px; animation: fade .15s ease-out;
+  display: flex; align-items: center; justify-content: center; animation: fade .15s ease-out;
+  padding: 20px 20px calc(var(--badge-space) + 8px); /* bottom strip stays free for the hosting badge */
 }
 .modal {
-  width: 100%; max-width: 620px; max-height: calc(100vh - 40px); background: var(--bg); border-radius: 22px;
+  width: 100%; max-width: 620px; max-height: calc(100dvh - var(--badge-space) - 28px); background: var(--bg); border-radius: 22px;
   display: flex; flex-direction: column; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); animation: pop .18s ease-out;
 }
 .modal form { display: contents; }
@@ -306,6 +308,7 @@ textarea { resize: vertical; min-height: 70px; }
 .modal-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.03em; }
 .modal-body { padding: 6px 20px 16px; overflow-y: auto; overscroll-behavior: contain; }
 .modal-foot { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 22px 22px; }
+.status:empty { display: none; }
 .status { flex: 1; font-size: .88rem; font-weight: 700; color: var(--muted); min-width: 0; }
 .status.ok { color: var(--pos); }
 .status.warn { color: var(--neg); }
@@ -389,8 +392,13 @@ textarea { resize: vertical; min-height: 70px; }
   .hbar .val { min-width: 74px; font-size: .82rem; }
   .add-member { grid-template-columns: 1fr; }
   .overlay { padding: 0; align-items: flex-end; }
-  .modal { max-height: 94vh; border-radius: 22px 22px 0 0; }
-  .modal-foot { border-radius: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .modal { max-height: 94dvh; border-radius: 22px 22px 0 0; }
+  .modal-foot {
+    border-radius: 0; flex-wrap: wrap;
+    padding-bottom: calc(var(--badge-space) + env(safe-area-inset-bottom)); /* buttons sit above the badge */
+  }
+  .modal-foot .status { flex-basis: 100%; }
+  .modal-foot .btn { flex: 1; }
   .money-input { width: 112px; }
   .fab { right: 16px; padding: 14px 20px; }
   .transfer { grid-template-columns: auto 1fr auto; }

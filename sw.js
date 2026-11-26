@@ -1,6 +1,6 @@
 /* Service worker: makes Hisaab work offline and installable.
    Bump VERSION whenever you change any file, so users get the update. */
-const VERSION = 'hisaab-v2';
+const VERSION = 'hisaab-v3';
 const FILES = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 

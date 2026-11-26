@@ -570,6 +570,7 @@ function settingsPanel(g) {
 function openModal(html) {
   $('#modalRoot').innerHTML = `<div class="overlay" data-overlay><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
   document.body.classList.add('noscroll');
+  $('#toast').classList.remove('show'); // don't let an old notification cover the pop-up
   // Focus the first field right away on desktop (on phones it would pop the keyboard over the form)
   if (matchMedia('(pointer: fine)').matches) $('#modalRoot [autofocus]')?.focus();
 }
