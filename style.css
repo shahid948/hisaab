@@ -54,7 +54,7 @@ body {
   color: var(--ink);
   font: 16px/1.5 var(--font);
   min-height: 100vh;
-  padding-bottom: 110px;
+  padding-bottom: 180px; /* room so the last rows are never hidden behind the floating buttons */
 }
 body.noscroll { overflow: hidden; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -348,7 +348,9 @@ textarea { resize: vertical; min-height: 70px; }
 
 /* ---------- FAB & toast ---------- */
 .fab {
-  position: fixed; right: max(20px, calc(50% - 460px)); bottom: 24px; z-index: 30;
+  position: fixed; right: max(20px, calc(50% - 460px)); z-index: 30;
+  /* Sits above the hosting badge (e.g. "Powered by Netlify") in the bottom-right corner */
+  bottom: calc(88px + env(safe-area-inset-bottom));
   background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px;
   padding: 16px 24px; font-weight: 800; font-size: 1.02rem; display: flex; align-items: center; gap: 8px;
   box-shadow: 0 14px 30px -10px var(--accent), 0 2px 6px rgba(0, 0, 0, .15);
@@ -357,7 +359,7 @@ textarea { resize: vertical; min-height: 70px; }
 .fab span { font-size: 1.4rem; line-height: 1; }
 .fab:hover { transform: translateY(-2px); }
 .toast {
-  position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+  position: fixed; left: 50%; bottom: calc(160px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
   background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 14px; z-index: 60; font-weight: 600;
   display: flex; gap: 14px; align-items: center; transition: .2s; max-width: calc(100% - 32px); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5);
 }
@@ -390,7 +392,7 @@ textarea { resize: vertical; min-height: 70px; }
   .modal { max-height: 94vh; border-radius: 22px 22px 0 0; }
   .modal-foot { border-radius: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
   .money-input { width: 112px; }
-  .fab { right: 16px; bottom: 16px; padding: 14px 20px; }
+  .fab { right: 16px; padding: 14px 20px; }
   .transfer { grid-template-columns: auto 1fr auto; }
   .t-actions { grid-column: 1 / -1; justify-content: flex-start; }
 }
